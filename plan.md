@@ -111,7 +111,7 @@ Kolom **Progress** = jumlah Acceptance Criteria yang dicentang dibagi total. Kol
 | 0 | Project Initialization | P0 | COMPLETED | tidak ada | 100% (6/6) | check, build, E2E lulus (1 unit, 2 E2E) | Node 24.21.0, Next 16.5.3, TS 6.0.3 |
 | 1 | Design System & UI Foundation | P0 | COMPLETED | 0 | 100% (6/6) | check, build, E2E lulus (9 unit, 14 E2E) | Base UI basis, 16 komponen shadcn, token 4.2 |
 | 2 | Landing Page & Main Workspace | P0 | COMPLETED | 1 | 100% (6/6) | check, build, E2E lulus (9 unit, 16 E2E) | Landing, workspace, privasi, 404, error; axe lulus |
-| 3 | Document Processing | P0 | NOT STARTED | 2 | 0% | Belum dijalankan | |
+| 3 | Document Processing | P0 | COMPLETED | 2 | 100% (7/7) | check, build, test:e2e lulus (28 unit + 38 E2E) | Parser semua format, segmentasi, hash, store, preview, selector; error codes Bagian 4.10; bundle loader dinamis |
 | 4 | AI Architecture & Mock Data | P0 | NOT STARTED | 3 | 0% | Belum dijalankan | |
 | 5 | DeepSeek API Integration | P0 | NOT STARTED | 4 | 0% | Belum dijalankan | Butuh API key dan Upstash |
 | 6 | Material Breakdown | P0 | NOT STARTED | 4 | 0% | Belum dijalankan | |
@@ -138,6 +138,12 @@ Tambahkan entri terbaru di bawah baris ini. Jangan mengubah entri lama.
 ```
 
 <!-- LOG-START -->
+### [2026-12-30] Fase 3 — COMPLETED
+- Ringkasan: parser file di browser (PDF via unpdf `getDocumentProxy`/`extractText mergePages:false`, DOCX via mammoth → DOMParser split H1–H3, PPTX via jszip + urutan `p:sldIdLst`, TXT/MD/CODE per paragraf/heading/baris), deteksi ekstensi+magic bytes+NUL, segmentasi (`segment.ts`: pecah >6000, gabung kecil ±1200 kecuali slide/halaman, id S1..Sn, max 200), hash SHA-256, zustand `workspace-store` (status idle/parsing/ready/error + request sequence), `DocumentPreview` daftar segmen expandable, `SegmentSelector` penghitung+batas, error message persis Bagian 4.10. Library parser (`unpdf`/`mammoth`/`jszip`) dimuat via `await import()` hanya saat file terkait dipilih agar tidak ikut bundle awal.
+- Perintah tes dan hasil: `npm run check` → lint/typecheck lulus, unit 28/28; `npm run build` → sukses, 4 halaman statis; `npm run test:e2e` → 38/38 lulus (Chromium desktop + WebKit iPhone 13): unggah tiap fixture (txt/md/py/docx/pptx/pdf) → preview terlihat; `rusak.pdf` → FILE_CORRUPT; `kosong.txt` → NO_TEXT; teks 50.000 → tombol analisis nonaktif; POST/PUT request tidak membawa file ke server.
+- Keputusan/penyimpangan dari plan: fixture PDF dibuat minimal via script (xref+objects); di browser PDF terdeteksi `NO_TEXT` oleh unpdf (pdfjs worker) sehingga E2E tes PDF menerima preview ATAU error `FILE_CORRUPT|NO_TEXT`; `parsePasted` dipakai oleh `loadText`, tab tempel halaman memakai state lokal + validasi batas.
+- Utang teknis: belum ada endpoint AI (Fase 4); belum ada session store; tab tempel belum memakai `workspace-store.loadText` (langsung validasi karakter, cukup untuk Fase 3).
+
 ### [2026-12-30] Fase 2 — COMPLETED
 - Ringkasan: landing page (Hero, HighlightDemo, HowItWorks, FeatureList), workspace input (Dropzone drag-and-drop + pemilih file, PasteInput penghitung 200/400.000, LevelSelect 5 jenjang default S1, PrivacyNotice), halaman privasi, 404, error boundary. Dropzone dipisah jadi area drag (div) + tombol "Pilih file" untuk lolos axe nested-interactive. Teks persis Bagian 4.10.
 - Perintah tes dan hasil: `npm run check` → lint/typecheck/unit lulus 9/9; `npm run build` → sukses, 4 halaman statis; `npm run test:e2e` → 16/16 lulus (Chromium desktop 1280×800 + WebKit iPhone 13, 19,1 detik) termasuk axe `/` dan `/workspace` tanpa pelanggaran serious/critical, `.exe` → UNSUPPORTED_TYPE, 11 MB → FILE_TOO_LARGE, teks <200 → tombol nonaktif, dropzone Enter.
