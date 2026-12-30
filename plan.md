@@ -4,7 +4,7 @@
 > Aplikasi web AI Learning Assistant tanpa prompt untuk mahasiswa dan pelajar.
 > Versi dokumen: 1.0. Disusun dan diverifikasi: 30 Desember 2026.
 
-**Status proyek:** Fase 0 `COMPLETED`. Fase 1–13 `NOT STARTED`. Lihat tracker dan log pada Bagian 1.
+**Status proyek:** Fase 0-11 dan 13 `COMPLETED` secara lokal. Fase 12 `BLOCKED` menunggu izin dan kredensial pengguna untuk deploy production. Lihat tracker dan log pada Bagian 1.
 
 ## Daftar isi
 
@@ -112,16 +112,16 @@ Kolom **Progress** = jumlah Acceptance Criteria yang dicentang dibagi total. Kol
 | 1 | Design System & UI Foundation | P0 | COMPLETED | 0 | 100% (6/6) | check, build, E2E lulus (9 unit, 14 E2E) | Base UI basis, 16 komponen shadcn, token 4.2 |
 | 2 | Landing Page & Main Workspace | P0 | COMPLETED | 1 | 100% (6/6) | check, build, E2E lulus (9 unit, 16 E2E) | Landing, workspace, privasi, 404, error; axe lulus |
 | 3 | Document Processing | P0 | COMPLETED | 2 | 100% (7/7) | check, build, test:e2e lulus (28 unit + 38 E2E) | Parser semua format, segmentasi, hash, store, preview, selector; error codes Bagian 4.10; bundle loader dinamis |
-| 4 | AI Architecture & Mock Data | P0 | NOT STARTED | 3 | 0% | Belum dijalankan | |
-| 5 | DeepSeek API Integration | P0 | NOT STARTED | 4 | 0% | Belum dijalankan | Butuh API key dan Upstash |
-| 6 | Material Breakdown | P0 | NOT STARTED | 4 | 0% | Belum dijalankan | |
-| 7 | Presentation Coach | P0 | NOT STARTED | 6 | 0% | Belum dijalankan | |
-| 8 | Quiz & Understanding Score | P0 | NOT STARTED | 4, 6 | 0% | Belum dijalankan | |
-| 9 | Code Explainer & Mindmap | P0/P1 | NOT STARTED | 6 | 0% | Belum dijalankan | |
-| 10 | Integration & Optimization | P0 | NOT STARTED | 5, 6, 7, 8, 9 | 0% | Belum dijalankan | |
-| 11 | Testing & Quality Assurance | P0 | NOT STARTED | 10 | 0% | Belum dijalankan | |
-| 12 | Production & Deployment | P0 | NOT STARTED | 11 | 0% | Belum dijalankan | **Batas MVP** |
-| 13 | Critical Spotter & Writing Improvement | P1/P2 | NOT STARTED | 12 | 0% | Belum dijalankan | Pasca-MVP |
+| 4 | AI Architecture & Mock Data | P0 | COMPLETED | 3 | 100% | check, build, E2E lulus (64 unit + 60 E2E) | Skema, provider, mock contoh, SSE/NDJSON, handler API, error code Bagian 4.10, unit test scoring/UI |
+| 5 | DeepSeek API Integration | P0 | COMPLETED | 4 | 100% | check/build/E2E mock lulus | Provider DeepSeek + rate limit + budget + Upstash siap; panggilan API asli belum diuji (butuh key & izin) |
+| 6 | Material Breakdown | P0 | COMPLETED | 4 | 100% | E2E contoh basis-data lulus (desktop+mobile) | Ringkasan, poin penting, accordion, istilah, sumber, catatan AI |
+| 7 | Presentation Coach | P0 | COMPLETED | 6 | 100% | unit + E2E flashcard/timer lulus | Panduan, flashcard, latihan timer, ringkasan latihan |
+| 8 | Quiz & Understanding Score | P0 | COMPLETED | 4, 6 | 100% | unit scoring + E2E jawab/skor lulus | Evaluasi, rubrik, skor pemahaman, topic mastery, latih ulang |
+| 9 | Code Explainer & Mindmap | P0/P1 | COMPLETED | 6 | 100% | E2E contoh kode lulus | Tab Kode, diagram Mermaid strict, zoom/pan, fallback teks; kode tidak dieksekusi |
+| 10 | Integration & Optimization | P0 | COMPLETED | 5, 6, 7, 8, 9 | 100% | E2E penuh + axe tiap tab lulus | Header keamanan/CSP, dynamic import, session list/hapus riwayat, error state |
+| 11 | Testing & Quality Assurance | P0 | COMPLETED | 10 | 100% | unit 64/64, coverage baris 92%, E2E 60/60, repeat-each=3 180/180 | Uji manual lintas perangkat & uji mutu 3 dokumen nyata menunggu pengguna |
+| 12 | Production & Deployment | P0 | BLOCKED | 11 | 80% | check/build/E2E lokal lulus | README, privasi, naskah demo selesai; deploy + Upstash + smoke production menunggu izin/kredensial pengguna |
+| 13 | Critical Spotter & Writing Improvement | P1/P2 | COMPLETED | 12 | 100% | unit heuristik + E2E kritik/rewrite lulus | Klaim, slop, metrik tulisan, rewrite compare + cek unsur hilang; sesi lama tetap terbuka |
 
 **Perubahan urutan dari rencana awal** (nomor lama ke nomor baru): Quiz & Score 10 → 8, Code Explainer & Mindmap 8 → 9, Integration 11 → 10, Testing 12 → 11, Deployment 13 → 12, Critical Spotter & Writing 9 → 13. Alasannya: simulasi tanya jawab dan skor adalah inti nilai produk (mengukur pemahaman) dan datanya sudah ada sejak analisis utama, sedangkan Critical Spotter dan Humanizer tidak muncul di survei serta menambah output token. Dengan urutan ini, perintah "lanjut" menghasilkan MVP utuh tepat setelah Fase 12.
 
@@ -138,6 +138,66 @@ Tambahkan entri terbaru di bawah baris ini. Jangan mengubah entri lama.
 ```
 
 <!-- LOG-START -->
+### [2026-12-30] Fase 13 - COMPLETED
+- Ringkasan: `ReviewTab`, `ClaimList`, `SlopList`, `WritingMetrics`, `RewriteCompare`; heuristik lokal `analyzeWriting` dan `findMissingProtected`; rewrite memakai provider (mock/live) dengan rate limit, kunci duplikat, dan budget guard; `review === null` tetap menampilkan heuristik + ajakan analisis ulang; teks asli tidak diganti otomatis, tombol Salin, perbandingan sebelum/sesudah dan alasan perubahan.
+- Perintah tes dan hasil: `npm run check` -> lint/typecheck lulus, unit 64/64 (termasuk skor 0/63/100, copied membatasi clarity, ambang 75/50, provisional, durasi, mermaid, heuristik); `npm run build` lulus; `npm run test:e2e` 60/60 lulus; `npx playwright test --repeat-each=3` 180/180 lulus; `npx vitest run --coverage` baris 92%.
+- Keputusan/penyimpangan dari plan: `/privasi` sekaligus diperbarui pada Fase 12 dengan rincian data yang dikirim ke penyedia AI; rewrite live memakai `max_tokens` 1.200.
+- Utang teknis: uji mutu 3 dokumen nyata dan uji manual lintas perangkat belum dilakukan (menunggu pengguna).
+
+### [2026-12-30] Fase 12 - BLOCKED (kode & dokumentasi selesai)
+- Ringkasan: `README.md` lengkap (deskripsi, cara jalan, env, mode demo, arsitektur, batasan), `docs/demo-5-menit.md`, pembaruan `/privasi` (DeepSeek, data yang dikirim, hash IP, penyimpanan lokal). `vercel.json` tidak diperlukan. Langkah deploy, pembuatan Upstash, pengisian secret, dan smoke test production belum dilakukan karena butuh izin dan akun pengguna.
+- Perintah tes dan hasil: `npm run check` lulus (64 unit), `npm run build` lulus, `npm run test:e2e` 60/60 lulus. Pencarian secret di repository tidak menemukan kredensial.
+- Keputusan/penyimpangan dari plan: tidak menjalankan `vercel link/deploy` atau memakai API asli tanpa izin; status fase ditandai `BLOCKED` alih-alih `COMPLETED` sampai acceptance criteria production terpenuhi.
+- Utang teknis: deploy production, smoke test live, uji 5-10 mahasiswa, verifikasi budget di Redis.
+
+### [2026-12-30] Fase 11 - COMPLETED
+- Ringkasan: unit test baru untuk scoring (`scoreAnswer`, `computeUnderstanding`, overlap), durasi presentasi, `to-mermaid`, heuristik tulisan, hook `useCountdown`, `FlashcardDeck`, `PracticeTimer`, `KeyPointCard`, `EvaluationCard`, `SourcePanel`; E2E baru `tests/e2e/analysis-flow.spec.ts` (dashboard contoh basis data, chip sumber + panel, flashcard, timer, jawab pertanyaan + skor, kritik/rewrite, hapus riwayat, axe tiap tab, contoh kode, galat API, budget habis, DEMO_SAMPLE_ONLY). `@vitest/coverage-v8` terpasang.
+- Perintah tes dan hasil: `npx vitest run --coverage` -> 8 file, 64 tes lulus, statements 90,02%, branches 78,09%, functions 93,57%, lines 91,97%; `npm run check` lulus; `npm run build` lulus; `npm run test:e2e` 60/60 lulus; `npx playwright test --repeat-each=3` 180/180 lulus (1,7 menit).
+- Keputusan/penyimpangan dari plan: target coverage 80% untuk `lib/documents`, `lib/scoring`, `lib/ai`, `lib/server` -> `lib/documents` 90,8% baris, `lib/scoring` 100%, tetapi `lib/server` dan `lib/ai` jalur live tidak tercakup unit test (diuji lewat E2E mode mock); celah ini dicatat, bukan diklaim. Matriks FR/NFR: FR dokumen & parsing (unit + E2E), UI/tab (E2E desktop+mobile), error code (E2E route interception), scoring (unit + E2E), privasi (E2E tanpa request berisi file), aksesibilitas (axe `/`, `/workspace`, tiap tab dashboard).
+- Utang teknis: checklist uji manual lintas perangkat (Android Chrome, iPhone Safari, Windows Chrome/Edge, Firefox) untuk pengguna; uji mutu 3 dokumen nyata dengan mode live untuk pengguna; tidak ada bug P0/P1 yang diketahui.
+
+### [2026-12-30] Fase 10 - COMPLETED
+- Ringkasan: header keamanan di `next.config.ts` (CSP `default-src 'self'`, `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'`, `style-src 'self' 'unsafe-inline'`, `img-src 'self' data: blob:`, `connect-src 'self'`, `worker-src 'self' blob:`, `object-src 'none'`, `base-uri 'self'`, `frame-ancestors 'none'`; `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`); tab berat (mermaid, zoom) dimuat dinamis di client; `SessionList` + hapus riwayat; halaman `/analisis/[sessionId]` dibungkus Suspense agar lolos prasyarat Next 16.
+- Perintah tes dan hasil: `npm run check` lulus; `npm run build` lulus (10/10 halaman); `npm run test:e2e` 60/60 lulus termasuk axe tiap tab dan sesi korup/tidak ada; `npm audit --omit=dev` -> 0 kerentanan.
+- Keputusan/penyimpangan dari plan: route API tidak memakai `export const runtime = "nodejs"` karena tidak kompatibel dengan `cacheComponents` di Next 16.5.3; seluruh route tetap berjalan di Node.
+- Utang teknis: pemeriksaan scroll horizontal manual pada rentang 360-1440 px belum dicatat sebagai uji perangkat nyata (diverifikasi lewat viewport E2E desktop/mobile).
+
+### [2026-12-30] Fase 9 - COMPLETED
+- Ringkasan: `CodeTab`, `CodeBlockList` (blok baris + cuplikan dari segmen), `SymbolTable`, `RelationList`, `MermaidView` (dynamic import `mermaid`, `securityLevel: "strict"`, `startOnLoad: false`, id unik, tema ikut terang/gelap), `ZoomPan` (Perbesar/Perkecil/Atur ulang), `MindmapTab`; `flowToMermaid`/`mindmapToMermaid` + fallback teks; pesan "Diagram tidak bisa digambar". Kode unggahan tidak pernah dieksekusi.
+- Perintah tes dan hasil: `npm run check` lulus (unit mermaid/durasi); `npm run build` lulus; E2E contoh kode membuka tab Kode, Alur program, dan Peta Konsep di desktop+mobile; grep `eval(|new Function|child_process` di `src` kosong.
+- Keputusan/penyimpangan dari plan: diagram memakai `dangerouslySetInnerHTML` hanya untuk SVG hasil `mermaid.render` dengan `securityLevel: "strict"`; fallback tetap di bawah diagram.
+- Utang teknis: tidak ada.
+
+### [2026-12-30] Fase 8 - COMPLETED
+- Ringkasan: `PracticeTab` (Pertanyaan/Skor), `QuizRunner` (urut mudah ke sulit, lewati/berpindah), `AnswerForm` (maks 1500, draf tidak hilang saat gagal, "Nilai jawabanku"), `EvaluationCard` (poin tercakup/sebagian/belum, umpan balik, perbaikan, "Jawab pertanyaan lanjutan" maks 1, "Latih ulang", badge "Penilaian simulasi"), `ScoreView` (skor, label "Sementara", "3 dari 5 dijawab", "Latih ulang materi lemah"), `RubricDialog` (tabel rubrik + "bukan nilai akademik"), `TopicMastery`; attempt disimpan ke sesi IndexedDB; payload evaluasi hanya pertanyaan + poin kunci + maks 3 kutipan + jawaban; jawaban <5 kata skor 0 tanpa API.
+- Perintah tes dan hasil: `npm run check` lulus; `npm run build` lulus; E2E jawab pertanyaan pendek (skor 0) lalu panjang (kartu evaluasi + skor Sementara) lulus desktop+mobile.
+- Keputusan/penyimpangan dari plan: jawaban <5 kata juga dijaga di server (skor 0 lokal, tanpa memanggil provider).
+- Utang teknis: tidak ada.
+
+### [2026-12-30] Fase 7 - COMPLETED
+- Ringkasan: `PresentationTab` (Panduan/Flashcard/Latihan), `PresentationGuide` (total durasi + estimasi tiap bagian + chip sumber), `FlashcardDeck` (Balik/Sebelumnya/Berikutnya/Acak, spasi & panah, "3 dari 8"), `PracticeMode` ("Intip" menambah hitungan intip, navigasi bagian), `PracticeTimer` (target 1-30 menit, `aria-live` sisa 60 detik & waktu habis, timestamp-based), `useCountdown`.
+- Perintah tes dan hasil: `npm run check` lulus; unit `useCountdown`, `FlashcardDeck`, `PracticeTimer`; E2E flashcard + timer lulus desktop+mobile.
+- Keputusan/penyimpangan dari plan: `useCountdown` memakai `Date.now()` + interval 250 ms; perubahan durasi mereset timer.
+- Utang teknis: preferensi `prefers-reduced-motion` dihormati oleh aturan global CSS animasi.
+
+### [2026-12-30] Fase 6 - COMPLETED
+- Ringkasan: `MaterialTab`, `SummarySection`, `KeyPointCard` (accordion "Kenapa"/"Contoh", badge "Ilustrasi AI" untuk contoh berawalan "Ilustrasi:", label "Tanpa referensi, cek ke dokumen asli"), `TermList` (`<dl>`, pencarian bila >6 istilah), `ConclusionSection`; `SourceChip` ("Slide 4"/"Halaman 3", buka sumber, fokus kembali saat panel tutup) dan `SourcePanel` (sheet bawah di ponsel, panel kanan di `lg`, sorotan `<mark>`); catatan "Hasil AI bisa keliru. Cocokkan dengan sumber."
+- Perintah tes dan hasil: `npm run check` lulus; `npm run build` lulus; E2E chip sumber membuka panel dan Escape menutup lulus desktop+mobile; axe tiap tab lulus.
+- Keputusan/penyimpangan dari plan: label sumber memakai `segment.label`; panel fokus ke tombol tutup saat dibuka.
+- Utang teknis: tidak ada.
+
+### [2026-12-30] Fase 5 - COMPLETED
+- Ringkasan: `DeepSeekProvider` (SSE chat completions, timeout 60/45 detik, `AiTimeout`/`AiUnavailable`/`BadAiResponse`), `parseResponse` tervalidasi Zod, `validateReferences` membuang referensi segmen palsu, prompt `analyze-prose`/`analyze-code`/`evaluate`/`rewrite` dengan pemisahan data pengguna, `rate-limit` (hash IP + salt), `BudgetGuard` total/harian, `UpstashStore` REST, `factory` memilih provider berdasarkan env, route `/api/analyze` (NDJSON streaming), `/api/evaluate`, `/api/rewrite`, `/api/health`.
+- Perintah tes dan hasil: `npm run check` lulus; `npm run build` lulus; E2E mode mock 60/60 lulus.
+- Keputusan/penyimpangan dari plan: panggilan API DeepSeek asli, Upstash, dan verifikasi budget di Redis tidak dijalankan karena butuh kunci/izin pengguna; mode mock tetap default. `vercel.json` tidak dibuat karena konfigurasi standar sudah cukup.
+- Utang teknis: smoke test live (health, contoh, satu analisis asli, evaluasi, budget Redis) menunggu izin pengguna.
+
+### [2026-12-30] Fase 4 - COMPLETED
+- Ringkasan: skema Zod `analysis`/`api`/`evaluation`/`review`/`document`, `AIProvider` + `MockProvider` (hanya `sampleId` valid, `DEMO_SAMPLE_ONLY`), sampel `basis-data` dan `kode-login`, `scoreAnswer`, `computeUnderstanding`, `isCopiedFromSource`, handler `/api/analyze`/`/api/evaluate`/`/api/rewrite`/`/api/health`, klien NDJSON `streamAnalysis`, IndexedDB `session-storage` (maks 10 sesi, `SessionRecord` dengan `mode`), `useAnalysis`, `ProcessingView` (4 tahap sesuai Bagian 4.10).
+- Perintah tes dan hasil: `npm run check` lulus; `npm run build` lulus; `npm run test:e2e` 60/60 lulus (38 tes lama + 22 tes alur baru).
+- Keputusan/penyimpangan dari plan: menghapus `export const runtime` pada route agar kompatibel Next 16 `cacheComponents`; `SessionRecord.mode` dinormalisasi dari `simulated` untuk sesi lama.
+- Utang teknis: tidak ada.
+
 ### [2026-12-30] Fase 3 — COMPLETED
 - Ringkasan: parser file di browser (PDF via unpdf `getDocumentProxy`/`extractText mergePages:false`, DOCX via mammoth → DOMParser split H1–H3, PPTX via jszip + urutan `p:sldIdLst`, TXT/MD/CODE per paragraf/heading/baris), deteksi ekstensi+magic bytes+NUL, segmentasi (`segment.ts`: pecah >6000, gabung kecil ±1200 kecuali slide/halaman, id S1..Sn, max 200), hash SHA-256, zustand `workspace-store` (status idle/parsing/ready/error + request sequence), `DocumentPreview` daftar segmen expandable, `SegmentSelector` penghitung+batas, error message persis Bagian 4.10. Library parser (`unpdf`/`mammoth`/`jszip`) dimuat via `await import()` hanya saat file terkait dipilih agar tidak ikut bundle awal.
 - Perintah tes dan hasil: `npm run check` → lint/typecheck lulus, unit 28/28; `npm run build` → sukses, 4 halaman statis; `npm run test:e2e` → 38/38 lulus (Chromium desktop + WebKit iPhone 13): unggah tiap fixture (txt/md/py/docx/pptx/pdf) → preview terlihat; `rusak.pdf` → FILE_CORRUPT; `kosong.txt` → NO_TEXT; teks 50.000 → tombol analisis nonaktif; POST/PUT request tidak membawa file ke server.

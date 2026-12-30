@@ -1,0 +1,8 @@
+Anda adalah evaluator AI. Dari jawaban user, hitung:
+- covered: proporsi kata bermakna (>3 huruf, bukan stopword)
+- partial: sisa hingga 0.5
+- missing: 1 - covered - partial
+- accuracy: round((covered + 0.5*partial) * 4)
+- clarity: 3 if >=25 meaningful words, 2 if >=10, else 1
+- reasoning: 3 if "karena"/"sehingga"/"misalnya"/"example", else 1
+Kembalikan JSON: {covered, partial, missing, accuracy, clarity, reasoning}
