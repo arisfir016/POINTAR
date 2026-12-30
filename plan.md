@@ -4,7 +4,7 @@
 > Aplikasi web AI Learning Assistant tanpa prompt untuk mahasiswa dan pelajar.
 > Versi dokumen: 1.0. Disusun dan diverifikasi: 30 Desember 2026.
 
-**Status proyek:** Fase 0 `IN PROGRESS`. Lihat tracker dan log pada Bagian 1.
+**Status proyek:** Fase 0 `COMPLETED`. Fase 1–13 `NOT STARTED`. Lihat tracker dan log pada Bagian 1.
 
 ## Daftar isi
 
@@ -108,7 +108,7 @@ Kolom **Progress** = jumlah Acceptance Criteria yang dicentang dibagi total. Kol
 
 | No | Nama fase | Prioritas | Status | Dependencies | Progress | Hasil testing | Catatan |
 |---|---|---|---|---|---|---|---|
-| 0 | Project Initialization | P0 | IN PROGRESS | tidak ada | 0% | Belum dijalankan | Scaffold dan dependency dasar tersedia. |
+| 0 | Project Initialization | P0 | COMPLETED | tidak ada | 100% (6/6) | check, build, E2E lulus (1 unit, 2 E2E) | Node 24.21.0, Next 16.5.3, TS 6.0.3 |
 | 1 | Design System & UI Foundation | P0 | NOT STARTED | 0 | 0% | Belum dijalankan | |
 | 2 | Landing Page & Main Workspace | P0 | NOT STARTED | 1 | 0% | Belum dijalankan | |
 | 3 | Document Processing | P0 | NOT STARTED | 2 | 0% | Belum dijalankan | |
@@ -138,6 +138,12 @@ Tambahkan entri terbaru di bawah baris ini. Jangan mengubah entri lama.
 ```
 
 <!-- LOG-START -->
+### [2026-12-30] Fase 0 — COMPLETED
+- Ringkasan: scaffold kosong Next.js App Router, TypeScript strict, struktur Bagian 5.2, environment mock, Vitest dan Playwright. Hash `plan.md` sama sebelum dan sesudah penyalinan scaffold; folder sementara sudah dihapus.
+- Perintah tes dan hasil: `npm run dev` → GET `http://localhost:3000/` HTTP 200; `npm run check` → lint dan typecheck lulus, 1/1 unit lulus; `npm run build` → sukses, 3/3 halaman statis; `npm run test:e2e` → 2/2 lulus (Chromium desktop dan WebKit profil iPhone 13, 16,2 detik). `npx tsc -v` → 6.0.3; `git status` dan `git check-ignore -v .env.local` mengonfirmasi `.env.local` diabaikan.
+- Keputusan/penyimpangan dari plan: memakai `--empty`; menyesuaikan ESLint 10 ke 9 dan TypeScript 5 ke 6.0 sesuai target. Konflik peer Vitest 5.1.2 dengan `@types/node@20` diselesaikan dengan `@types/node@24` sesuai runtime. Atas permintaan pengguna, push awal `b19f9c5` meneruskan riwayat `origin/main` dengan mempertahankan `README.md` dan `plan.md.md` lama. Pedoman aktif adalah `plan.md`.
+- Utang teknis: npm menandai ESLint 9.39.5 tidak lagi didukung; tetap mengikuti major 9 di Bagian 3.1. Instalasi melaporkan 0 kerentanan.
+
 <!-- LOG-END -->
 
 ---
@@ -1506,12 +1512,12 @@ Belum ada aliran data. `.env.local` belum dibaca kode mana pun.
 `npm run check`, `npm run build`, `npm run test:e2e`. Harapan: lint tanpa error, typecheck tanpa error, 1 tes unit lulus, smoke E2E lulus di dua project.
 
 ### 12. Acceptance Criteria
-- [ ] `npm run dev` menampilkan halaman di `http://localhost:3000`.
-- [ ] `npm run check` dan `npm run build` selesai dengan exit code 0.
-- [ ] `npm run test:e2e` lulus di project `desktop` dan `mobile`.
-- [ ] `npx tsc -v` menunjukkan versi 6.0.x.
-- [ ] `git status` tidak menampilkan `.env.local`.
-- [ ] `plan.md` tidak tertimpa dan struktur folder sesuai Bagian 5.2.
+- [x] `npm run dev` menampilkan halaman di `http://localhost:3000`.
+- [x] `npm run check` dan `npm run build` selesai dengan exit code 0.
+- [x] `npm run test:e2e` lulus di project `desktop` dan `mobile`.
+- [x] `npx tsc -v` menunjukkan versi 6.0.x.
+- [x] `git status` tidak menampilkan `.env.local`.
+- [x] `plan.md` tidak tertimpa dan struktur folder sesuai Bagian 5.2.
 
 ### 13. Definition of Done
 Semua kriteria tercentang, tracker dan log diperbarui, commit dibuat.
