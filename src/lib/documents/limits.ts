@@ -1,0 +1,16 @@
+export const LIMITS = {
+  maxFileBytes: 10 * 1024 * 1024,
+  maxZipEntries: 2000,
+  maxZipUncompressedBytes: 50 * 1024 * 1024,
+  maxPdfPages: 100,
+  maxSegments: 200,
+  maxSegmentChars: 6000,
+  targetSegmentChars: 1200,
+  minDocumentChars: 200,
+  maxAnalysisChars: 40_000,
+  maxCodeChars: 30_000,
+  codeLinesPerSegment: 60,
+  maxAnswerChars: 1500,
+  maxRewriteChars: 1500,
+  minScannedCharsPerPage: 50,
+} as const;

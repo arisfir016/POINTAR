@@ -109,8 +109,8 @@ Kolom **Progress** = jumlah Acceptance Criteria yang dicentang dibagi total. Kol
 | No | Nama fase | Prioritas | Status | Dependencies | Progress | Hasil testing | Catatan |
 |---|---|---|---|---|---|---|---|
 | 0 | Project Initialization | P0 | COMPLETED | tidak ada | 100% (6/6) | check, build, E2E lulus (1 unit, 2 E2E) | Node 24.21.0, Next 16.5.3, TS 6.0.3 |
-| 1 | Design System & UI Foundation | P0 | NOT STARTED | 0 | 0% | Belum dijalankan | |
-| 2 | Landing Page & Main Workspace | P0 | NOT STARTED | 1 | 0% | Belum dijalankan | |
+| 1 | Design System & UI Foundation | P0 | COMPLETED | 0 | 100% (6/6) | check, build, E2E lulus (9 unit, 14 E2E) | Base UI basis, 16 komponen shadcn, token 4.2 |
+| 2 | Landing Page & Main Workspace | P0 | COMPLETED | 1 | 100% (6/6) | check, build, E2E lulus (9 unit, 16 E2E) | Landing, workspace, privasi, 404, error; axe lulus |
 | 3 | Document Processing | P0 | NOT STARTED | 2 | 0% | Belum dijalankan | |
 | 4 | AI Architecture & Mock Data | P0 | NOT STARTED | 3 | 0% | Belum dijalankan | |
 | 5 | DeepSeek API Integration | P0 | NOT STARTED | 4 | 0% | Belum dijalankan | Butuh API key dan Upstash |
@@ -138,6 +138,18 @@ Tambahkan entri terbaru di bawah baris ini. Jangan mengubah entri lama.
 ```
 
 <!-- LOG-START -->
+### [2026-12-30] Fase 2 — COMPLETED
+- Ringkasan: landing page (Hero, HighlightDemo, HowItWorks, FeatureList), workspace input (Dropzone drag-and-drop + pemilih file, PasteInput penghitung 200/400.000, LevelSelect 5 jenjang default S1, PrivacyNotice), halaman privasi, 404, error boundary. Dropzone dipisah jadi area drag (div) + tombol "Pilih file" untuk lolos axe nested-interactive. Teks persis Bagian 4.10.
+- Perintah tes dan hasil: `npm run check` → lint/typecheck/unit lulus 9/9; `npm run build` → sukses, 4 halaman statis; `npm run test:e2e` → 16/16 lulus (Chromium desktop 1280×800 + WebKit iPhone 13, 19,1 detik) termasuk axe `/` dan `/workspace` tanpa pelanggaran serious/critical, `.exe` → UNSUPPORTED_TYPE, 11 MB → FILE_TOO_LARGE, teks <200 → tombol nonaktif, dropzone Enter.
+- Keputusan/penyimpangan dari plan: memakai `useSearchParams` tanpa Suspense (Next 16) dan langsung menghapus demo notice; tabs trigger naik dari `text-foreground/60` ke `/80` agar kontras lolos axe (4.14:1 → ≥4.5:1); dropzone tanpa `role="button"` pada area drag, tombol "Pilih file" pisah agar tak nested-interactive; `mammoth` dll di Fase 3.
+- Utang teknis: `?contoh=basis-data` hanya menampilkan placeholder (diproses Fase 4); belum ada parsing/API/dashboard; parser file menyusul di Fase 3.
+
+### [2026-12-30] Fase 1 — COMPLETED
+- Ringkasan: token desain Bagian 4.2 dua tema (`:root` + `.dark`) di `globals.css`, radius/shadow 4.3, `@theme inline`, font Plus Jakarta Sans + JetBrains Mono via `next/font/google`, ThemeProvider + ThemeToggle, SiteHeader/SiteFooter, PageContainer, EmptyState/ErrorState/StepProgress, 16 komponen shadcn basis Base UI (`-b base`), skip link, prefers-reduced-motion, ukuran tombol 44 px ponsel.
+- Perintah tes dan hasil: `npm run check` → lint/typecheck lulus, unit 9/9; `npm run build` → sukses; `npm run test:e2e` → 14/14 lulus (Chromium desktop + WebKit iPhone 13). `npx shadcn@4 init -b base` dan `add` menghasilkan komponen tanpa error.
+- Keputusan/penyimpangan dari plan: CLI menghasilkan pola `asChild` pada beberapa komponen — diganti pola `render` Base UI; `lucide-react`, `motion`, `next-themes` sudah ada dari scaffold; token `--highlight`, `--success`, `--warning` dipetakan di `@theme inline`.
+- Utang teknis: token shadow 4.3 didefinisikan sebagai `--shadow-1..3` di `@theme inline` (Tailwind 4); belum ada komponen toast karena CLI Base UI tidak menyediakannya — pakai `role="status"`/`aria-live` inline.
+
 ### [2026-12-30] Fase 0 — COMPLETED
 - Ringkasan: scaffold kosong Next.js App Router, TypeScript strict, struktur Bagian 5.2, environment mock, Vitest dan Playwright. Hash `plan.md` sama sebelum dan sesudah penyalinan scaffold; folder sementara sudah dihapus.
 - Perintah tes dan hasil: `npm run dev` → GET `http://localhost:3000/` HTTP 200; `npm run check` → lint dan typecheck lulus, 1/1 unit lulus; `npm run build` → sukses, 3/3 halaman statis; `npm run test:e2e` → 2/2 lulus (Chromium desktop dan WebKit profil iPhone 13, 16,2 detik). `npx tsc -v` → 6.0.3; `git status` dan `git check-ignore -v .env.local` mengonfirmasi `.env.local` diabaikan.
@@ -1594,12 +1606,12 @@ Preferensi tema disimpan oleh `next-themes`. Komponen shared hanya menerima prop
 Tes render `EmptyState`, `ErrorState` (tombol memanggil `onRetry`), `StepProgress` (langkah aktif berlabel `aria-current="step"`). Uji manual 360, 768, 1280 px di dua tema. `npm run check`.
 
 ### 12. Acceptance Criteria
-- [ ] Seluruh token Bagian 4.2 ada di `globals.css` untuk dua tema.
-- [ ] Tema bisa diganti dan bertahan setelah reload.
-- [ ] Tidak ada warna heksadesimal di file `.tsx`.
-- [ ] Header dan footer tidak menimbulkan scroll horizontal pada 360 px.
-- [ ] Fokus keyboard terlihat pada semua elemen interaktif.
-- [ ] `npm run check`, `build`, dan `test:e2e` lulus.
+- [x] Seluruh token Bagian 4.2 ada di `globals.css` untuk dua tema.
+- [x] Tema bisa diganti dan bertahan setelah reload.
+- [x] Tidak ada warna heksadesimal di file `.tsx`.
+- [x] Header dan footer tidak menimbulkan scroll horizontal pada 360 px.
+- [x] Fokus keyboard terlihat pada semua elemen interaktif.
+- [x] `npm run check`, `build`, dan `test:e2e` lulus.
 
 ### 13. Definition of Done
 Fondasi UI siap dipakai halaman; kriteria, tracker, log, commit lengkap.
@@ -1670,12 +1682,12 @@ Lebih dari satu file dijatuhkan: pakai file pertama dan beri tahu pengguna. Drop
 E2E: CTA menuju workspace; memilih file `.exe` menampilkan `UNSUPPORTED_TYPE`; file > 10 MB menampilkan `FILE_TOO_LARGE`; teks < 200 karakter membuat tombol nonaktif; dropzone dapat dibuka dengan Enter; axe pada `/` dan `/workspace`.
 
 ### 12. Acceptance Criteria
-- [ ] `/`, `/workspace`, `/privasi`, dan halaman 404 tampil di dua tema.
-- [ ] Drag and drop dan pemilih file sama-sama menampilkan nama dan ukuran file.
-- [ ] Pesan galat sesuai Bagian 4.10.
-- [ ] Tidak ada scroll horizontal pada 360 px.
-- [ ] axe tidak melaporkan pelanggaran `serious` atau `critical`.
-- [ ] `npm run check`, `build`, `test:e2e` lulus.
+- [x] `/`, `/workspace`, `/privasi`, dan halaman 404 tampil di dua tema.
+- [x] Drag and drop dan pemilih file sama-sama menampilkan nama dan ukuran file.
+- [x] Pesan galat sesuai Bagian 4.10.
+- [x] Tidak ada scroll horizontal pada 360 px.
+- [x] axe tidak melaporkan pelanggaran `serious` atau `critical`.
+- [x] `npm run check`, `build`, `test:e2e` lulus.
 
 ### 13. Definition of Done
 Alur input bisa dicoba lengkap tanpa pemrosesan.
