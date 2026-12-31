@@ -1,43 +1,76 @@
-import { PageContainer } from "@/components/layout/page-container";
+import { BookOpenCheck, PenLine, Sparkles } from "lucide-react";
 
 const STEPS = [
   {
-    title: "Unggah",
-    description: "Pilih file materi atau kode, atau tempel teks langsung.",
+    number: "01",
+    title: "Tempel Tugas",
+    description:
+      "Salin jawaban AI atau draf tugasmu ke Ruang Kerja Publik. Pilih jenjang Kuliah atau SMA, atau mulai dari contoh yang tersedia.",
+    Icon: PenLine,
   },
   {
-    title: "Pelajari",
-    description: "Baca ringkasan, poin penting, dan penjelasan yang merujuk ke sumber.",
+    number: "02",
+    title: "Bedah & Validasi",
+    description:
+      "Pointar memecah argumen, memetakan hubungan konsep, dan menandai klaim yang belum didukung bukti.",
+    Icon: Sparkles,
   },
   {
-    title: "Latih",
-    description: "Latih presentasi dan jawab pertanyaan untuk cek pemahamanmu.",
+    number: "03",
+    title: "Kuasai & Siap Presentasi",
+    description:
+      "Latih jawabanmu lewat pertanyaan susulan, lalu buka ruang kerja lengkap untuk unggah file dan analisis mendalam.",
+    Icon: BookOpenCheck,
   },
 ] as const;
 
 export function HowItWorks() {
   return (
-    <section className="py-12" aria-labelledby="how-it-works-title">
-      <PageContainer size="wide">
-        <h2
-          id="how-it-works-title"
-          className="text-center text-2xl font-bold tracking-tight text-foreground"
-        >
-          Cara kerja
-        </h2>
-        <ol className="mt-8 grid gap-6 md:grid-cols-3">
-          {STEPS.map((step, index) => (
+    <section
+      id="alur-kerja"
+      className="scroll-mt-16 border-b border-hairline bg-surface/60 py-20 sm:py-24"
+      aria-labelledby="how-it-works-title"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="flex items-center justify-center gap-2 text-xs font-semibold tracking-[0.18em] text-neutral-600 uppercase">
+            <span className="h-px w-6 bg-spark" aria-hidden="true" />
+            Alur Kerja
+            <span className="h-px w-6 bg-spark" aria-hidden="true" />
+          </p>
+          <h2
+            id="how-it-works-title"
+            className="font-poppins mt-4 text-3xl font-extrabold tracking-[-0.02em] text-ink sm:text-4xl"
+          >
+            Tiga langkah, dari jawaban AI ke pemahamanmu sendiri.
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-neutral-600">
+            Tanpa menulis prompt rumit. Cukup tempel jawaban, validasi, lalu kuasai materinya.
+          </p>
+        </div>
+
+        <ol className="mt-12 grid gap-5 md:grid-cols-3">
+          {STEPS.map((step) => (
             <li
-              key={step.title}
-              className="rounded-xl border border-border bg-card p-6 shadow-1"
+              key={step.number}
+              className="relative flex flex-col rounded-2xl border border-hairline bg-white p-6 shadow-[0_1px_2px_rgb(10_10_10/0.04)] sm:p-7"
             >
-              <p className="text-sm font-semibold text-primary">Langkah {index + 1}</p>
-              <h3 className="mt-2 text-lg font-semibold text-foreground">{step.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{step.description}</p>
+              <div className="flex items-center justify-between gap-4">
+                <span className="font-mono text-4xl font-bold tracking-tight text-amber-600">
+                  {step.number}
+                </span>
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-hairline bg-surface text-ink">
+                  <step.Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </div>
+              <h3 className="font-poppins mt-6 text-xl font-bold tracking-tight text-ink">
+                {step.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600">{step.description}</p>
             </li>
           ))}
         </ol>
-      </PageContainer>
+      </div>
     </section>
   );
 }

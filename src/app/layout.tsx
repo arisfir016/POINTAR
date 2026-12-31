@@ -4,12 +4,13 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { plusJakartaSans, jetBrainsMono } from "./fonts";
+import { plusJakartaSans, jetBrainsMono, inter } from "./fonts";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Pointar",
-  description: "AI Learning Assistant tanpa prompt untuk mahasiswa dan pelajar.",
+  title: "Pointar — Pahami Jawaban Tugas Buatan AI",
+  description:
+    "Pointar membantu pelajar dan mahasiswa membedah argumen, memetakan konsep secara visual, menemukan celah klaim, dan berlatih tanya-jawab sebelum presentasi atau ujian.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -17,7 +18,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="id"
       suppressHydrationWarning
-      className={cn("font-sans", plusJakartaSans.variable, jetBrainsMono.variable)}
+      className={cn(
+        "scroll-smooth font-sans",
+        plusJakartaSans.variable,
+        jetBrainsMono.variable,
+        inter.variable,
+      )}
     >
       <body className="min-h-screen bg-background text-foreground antialiased">
         <TooltipProvider>

@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test("CTA menuju workspace", async ({ page }) => {
   await page.goto("/");
-  await page.getByText("Analisis dokumen").click();
+  await page.getByRole("link", { name: "Buka Ruang Kerja Lengkap" }).click();
   await expect(page).toHaveURL(/\/workspace/);
 });
 

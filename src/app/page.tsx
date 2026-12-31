@@ -1,15 +1,21 @@
 import { Hero } from "@/components/landing/hero";
-import { HighlightDemo } from "@/components/landing/highlight-demo";
+import { LandingExperience } from "@/components/landing/landing-experience";
 import { HowItWorks } from "@/components/landing/how-it-works";
-import { FeatureList } from "@/components/landing/feature-list";
+import { montserrat, poppins } from "@/app/fonts";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
   return (
-    <>
+    <div
+      className={cn(
+        poppins.variable,
+        montserrat.variable,
+        "landing-scope bg-white font-inter text-ink",
+      )}
+    >
       <Hero />
-      <HighlightDemo />
+      <LandingExperience />
       <HowItWorks />
-      <FeatureList />
-    </>
+    </div>
   );
 }

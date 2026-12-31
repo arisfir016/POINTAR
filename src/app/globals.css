@@ -52,6 +52,18 @@
     --shadow-1: 0 1px 2px rgb(23 32 51 / 0.06);
     --shadow-2: 0 6px 20px rgb(23 32 51 / 0.10);
     --shadow-3: 0 16px 48px rgb(23 32 51 / 0.16);
+    /* Landing page editorial palette */
+    --font-inter: var(--font-inter-var), system-ui, -apple-system, sans-serif;
+    --font-poppins: var(--font-poppins-var), system-ui, -apple-system, sans-serif;
+    --font-montserrat: var(--font-montserrat-var), system-ui, -apple-system, sans-serif;
+    --color-ink: #0A0A0A;
+    --color-charcoal: #171717;
+    --color-spark: #F5B727;
+    --color-spark-light: #FBBF24;
+    --color-surface: #F4F4F5;
+    --color-hairline: #E5E5E5;
+    --shadow-card: 0 22px 50px -18px rgb(10 10 10 / 0.14), 0 4px 14px -4px rgb(10 10 10 / 0.06);
+    --shadow-fan: 0 26px 56px -16px rgb(10 10 10 / 0.22), 0 8px 20px -6px rgb(10 10 10 / 0.08);
 }
 
 :root {
@@ -149,6 +161,63 @@
     @apply font-sans;
     }
 }
+
+/* Landing page always uses the light editorial palette, even when the app theme is dark */
+.landing-scope {
+  --background: #FFFFFF;
+  --foreground: #0A0A0A;
+  --card: #FFFFFF;
+  --card-foreground: #0A0A0A;
+  --muted: #F4F4F5;
+  --muted-foreground: #52525B;
+  --border: #E5E5E5;
+  --input: #E5E5E5;
+  --ring: #0A0A0A;
+  --primary: #0A0A0A;
+  --primary-foreground: #FFFFFF;
+  color-scheme: light;
+}
+
+/* Editorial hairline grid background (landing hero) */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, rgb(10 10 10 / 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 10 10 / 0.032) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle toast animation */
+@keyframes toastFade {
+  0% { opacity: 0; transform: translateY(10px); }
+  12% { opacity: 1; transform: translateY(0); }
+  88% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(10px); }
+}
+.toast-animate {
+  animation: toastFade 2.6s ease forwards;
+}
+
+/* Gentle floating animations for Big Bang hero background objects */
+@keyframes floatSlowA {
+  0%, 100% { transform: translate(0, 0) rotate(var(--r, 0deg)); }
+  50% { transform: translate(6px, -14px) rotate(calc(var(--r, 0deg) + 4deg)); }
+}
+@keyframes floatSlowB {
+  0%, 100% { transform: translate(0, 0) rotate(var(--r, 0deg)); }
+  50% { transform: translate(-8px, -12px) rotate(calc(var(--r, 0deg) - 4deg)); }
+}
+@keyframes floatSlowC {
+  0%, 100% { transform: translate(0, 0) rotate(var(--r, 0deg)); }
+  50% { transform: translate(5px, 12px) rotate(calc(var(--r, 0deg) + 3deg)); }
+}
+.bb-float-a { animation: floatSlowA 9s ease-in-out infinite; }
+.bb-float-b { animation: floatSlowB 11s ease-in-out infinite; }
+.bb-float-c { animation: floatSlowC 10s ease-in-out infinite; }
+
+/* Soft depth-of-field blur tiers */
+.bb-blur-near { filter: blur(1.5px); }
+.bb-blur-mid  { filter: blur(2.6px); }
+.bb-blur-far  { filter: blur(4px); }
 
 @media (prefers-reduced-motion: reduce) {
   *,
