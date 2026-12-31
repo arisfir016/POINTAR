@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Pointar — Pahami Jawaban Tugas Buatan AI",
   description:
-    "Pointar membantu pelajar dan mahasiswa membedah argumen, memetakan konsep secara visual, menemukan celah klaim, dan berlatih tanya-jawab sebelum presentasi atau ujian.",
+    "Pointar membantu pelajar dan mahasiswa membedah esai buatan AI menjadi poin terstruktur, peta konsep, cek celah klaim, dan simulasi tanya-jawab.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

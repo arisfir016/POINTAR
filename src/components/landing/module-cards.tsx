@@ -1,14 +1,10 @@
-import type { WorkspaceTab } from "@/lib/landing/public-analysis";
+import Link from "next/link";
 
 const ARROW_PATH = "M7 17L17 7M17 7H8M17 7V16";
 
-type ModuleCardsProps = {
-  onSelect: (tab: WorkspaceTab) => void;
-};
-
-export function ModuleCards({ onSelect }: ModuleCardsProps) {
+export function ModuleCards() {
   return (
-    <section id="modul" className="scroll-mt-16 border-b border-hairline bg-surface py-16 sm:py-24">
+    <section id="modul" className="scroll-mt-24 border-b border-hairline bg-surface py-16 sm:py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <span className="text-xs font-bold tracking-widest text-neutral-600 uppercase">
@@ -21,9 +17,8 @@ export function ModuleCards({ onSelect }: ModuleCardsProps) {
 
         <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
           {/* Card 1: Putih — Bedah Poin */}
-          <button
-            type="button"
-            onClick={() => onSelect("breakdown")}
+          <Link
+            href="/workspace"
             className="group relative flex min-h-[225px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-neutral-200/80 bg-white p-7 text-left shadow-[0_12px_32px_-16px_rgba(10,10,10,0.12)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_-14px_rgba(10,10,10,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:p-8"
           >
             <div className="relative z-10 max-w-[60%]">
@@ -91,12 +86,11 @@ export function ModuleCards({ onSelect }: ModuleCardsProps) {
                 fill="#F5B727"
               />
             </svg>
-          </button>
+          </Link>
 
           {/* Card 2: Gradien Amber-Emas — Peta Konsep */}
-          <button
-            type="button"
-            onClick={() => onSelect("map")}
+          <Link
+            href="/workspace"
             className="group relative flex min-h-[225px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#F59E0B] via-[#FBBF24] to-[#D97706] p-7 text-left shadow-[0_14px_34px_-14px_rgba(217,119,6,0.45)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-12px_rgba(217,119,6,0.58)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:p-8"
           >
             <div className="relative z-10 max-w-[60%]">
@@ -151,12 +145,11 @@ export function ModuleCards({ onSelect }: ModuleCardsProps) {
               <circle cx="56" cy="114" r="10" fill="#FFFFFF" />
               <circle cx="196" cy="162" r="9" fill="#FFFBEB" />
             </svg>
-          </button>
+          </Link>
 
           {/* Card 3: Hitam Karbon — Cek Celah & Klaim */}
-          <button
-            type="button"
-            onClick={() => onSelect("risks")}
+          <Link
+            href="/workspace"
             className="group relative flex min-h-[225px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-neutral-800 bg-gradient-to-br from-[#0A0A0A] via-[#171717] to-[#1C1C1E] p-7 text-left shadow-[0_14px_34px_-14px_rgba(10,10,10,0.45)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-12px_rgba(10,10,10,0.62)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spark sm:p-8"
           >
             <div className="relative z-10 max-w-[60%]">
@@ -204,12 +197,11 @@ export function ModuleCards({ onSelect }: ModuleCardsProps) {
               <path d="M126 32L134 74L116 86L104 48L126 32Z" fill="#FBBF24" />
               <circle cx="176" cy="172" r="5" fill="#FFFFFF" />
             </svg>
-          </button>
+          </Link>
 
           {/* Card 4: Putih — Simulasi Tanya-Jawab */}
-          <button
-            type="button"
-            onClick={() => onSelect("quiz")}
+          <Link
+            href="/workspace"
             className="group relative flex min-h-[225px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-neutral-200/80 bg-white p-7 text-left shadow-[0_12px_32px_-16px_rgba(10,10,10,0.12)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_44px_-14px_rgba(10,10,10,0.2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:p-8"
           >
             <div className="relative z-10 max-w-[60%]">
@@ -254,7 +246,7 @@ export function ModuleCards({ onSelect }: ModuleCardsProps) {
               <path d="M104 82C108 66 123 58 140 60" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />
               <circle cx="150" cy="116" r="5" fill="#F5B727" />
             </svg>
-          </button>
+          </Link>
         </div>
       </div>
     </section>

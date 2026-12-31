@@ -5,15 +5,14 @@ import Link from "next/link";
 
 const NAV_ITEMS = [
   { href: "/#modul", label: "Fitur" },
-  { href: "/#workspace", label: "Ruang Kerja" },
-  { href: "/#alur-kerja", label: "Alur Kerja" },
+  { href: "/workspace", label: "Ruang Kerja" },
 ] as const;
 
 function BrandLogo() {
   return (
-    <Link href="/" className="inline-flex shrink-0 items-center gap-2.5">
+    <Link href="/" className="inline-flex shrink-0 items-center gap-2 pl-1">
       <svg
-        className="h-8 w-8 shrink-0"
+        className="h-7 w-7 shrink-0"
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -29,12 +28,12 @@ function BrandLogo() {
           fill="#F5B727"
         />
       </svg>
-      <span className="inline-flex items-baseline text-[22px] leading-none font-extrabold tracking-tight text-ink">
+      <span className="inline-flex items-baseline text-[19px] leading-none font-extrabold tracking-tight text-ink">
         Po
         <span className="relative inline-block">
           ı
           <svg
-            className="absolute -top-[3px] left-1/2 h-[11px] w-[11px] -translate-x-1/2"
+            className="absolute -top-[2px] left-1/2 h-[10px] w-[10px] -translate-x-1/2"
             viewBox="0 0 24 24"
             fill="none"
             aria-hidden="true"
@@ -54,10 +53,18 @@ function BrandLogo() {
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = React.useState(false);
+  const menuButtonRef = React.useRef<HTMLButtonElement>(null);
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape" && menuOpen) {
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    }
+  };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-white/85 font-inter backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <div className="sticky top-4 z-40 px-4 font-inter sm:px-6" onKeyDown={handleKeyDown}>
+      <header className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 rounded-full border border-neutral-200/80 bg-white/95 px-3 shadow-pill backdrop-blur-md sm:px-4">
         <BrandLogo />
 
         <nav
@@ -71,24 +78,25 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <Link
-            href="/#workspace"
-            className="hidden items-center justify-center rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-charcoal sm:inline-flex sm:text-sm"
+            href="/workspace"
+            className="hidden items-center justify-center rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-charcoal sm:inline-flex"
           >
             Buka Ruang Kerja
           </Link>
           <button
+            ref={menuButtonRef}
             id="mobileMenuBtn"
             type="button"
-            className="rounded-xl border border-hairline p-2 text-ink transition-colors hover:bg-surface md:hidden"
+            className="rounded-full border border-hairline p-2 text-ink transition-colors hover:bg-surface md:hidden"
             aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
             aria-expanded={menuOpen}
             aria-controls="mobileMenu"
             onClick={() => setMenuOpen((open) => !open)}
           >
             <svg
-              className="h-5 w-5"
+              className="h-4 w-4"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -100,10 +108,13 @@ export function SiteHeader() {
             </svg>
           </button>
         </div>
-      </div>
+      </header>
 
       {menuOpen && (
-        <div id="mobileMenu" className="space-y-2 border-t border-hairline bg-white px-4 py-3 md:hidden">
+        <div
+          id="mobileMenu"
+          className="mx-auto mt-2 max-w-3xl space-y-2 rounded-2xl border border-neutral-200/80 bg-white/95 p-3 shadow-pill backdrop-blur-md md:hidden"
+        >
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
@@ -115,7 +126,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link
-            href="/#workspace"
+            href="/workspace"
             onClick={() => setMenuOpen(false)}
             className="mt-2 block rounded-xl bg-ink px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-charcoal"
           >
@@ -123,6 +134,6 @@ export function SiteHeader() {
           </Link>
         </div>
       )}
-    </header>
+    </div>
   );
 }

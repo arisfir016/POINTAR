@@ -2,8 +2,7 @@ import Link from "next/link";
 
 const FOOTER_LINKS = [
   { href: "/#modul", label: "Fitur" },
-  { href: "/#workspace", label: "Ruang Kerja" },
-  { href: "/#alur-kerja", label: "Alur Kerja" },
+  { href: "/workspace", label: "Ruang Kerja" },
   { href: "/privasi", label: "Kebijakan Privasi" },
 ] as const;
 
